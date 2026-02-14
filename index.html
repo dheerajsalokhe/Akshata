@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> For Akshata ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+h1 {
+    color: #ff4d6d;
+    margin: 10px 0;
+    text-align: center;
+}
+
+p {
+    color: #fff;
+    font-size: 18px;
+    text-align: center;
+    line-height: 1.6;
+    margin: 10px 20px;
+}
+
+button {
+    background: linear-gradient(45deg,#ff4d6d,#ff758c);
+    border: none;
+    padding: 12px 25px;
+    font-size: 18px;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(255,77,109,0.6);
+    margin-top: 15px;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255,77,109,0.9);
+}
+
+.level {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+}
+
+.level.active {
+    display: flex;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0.8;
+    animation: float 6s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes float {
+    from { transform: translateY(0) scale(1); opacity: 1; }
+    to { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes explode {
+    to {
+        transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)));
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LEVEL 1 -->
+<div class="level active" id="level1">
+    <h1>Hey Akshata ❤️</h1>
+    <p>I have something from my heart I want to share...</p>
+    <button onclick="nextLevel()">Open 💌</button>
+</div>
+
+<!-- LEVEL 2 -->
+<div class="level" id="level2">
+    <h1>For You 💖</h1>
+    <p>
+        Akshata,<br>
+        Some people enter our lives quietly,<br>
+        and somehow change the way everything feels.<br>
+        You became a calm in my chaos,<br>
+        a smile I look for without realizing,<br>
+        and a feeling I want to protect.<br><br>
+        Will you be my Valentine? ❤️
+    </p>
+    <button id="yesBtn">Yes 💘</button>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" src="your-song.mp3" loop></audio>
+
+<script>
+const bgMusic = document.getElementById('bgMusic');
+const heartsCount = 20;
+
+// Floating background hearts
+function createHearts() {
+    for (let i = 0; i < heartsCount; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.fontSize = (Math.random() * 25 + 15) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+}
+setInterval(createHearts, 900);
+
+// Level switch
+function nextLevel() {
+    document.getElementById('level1').classList.remove('active');
+    document.getElementById('level2').classList.add('active');
+    bgMusic.volume = 0.4;
+    bgMusic.play();
+}
+
+// Playful YES button
+const yesBtn = document.getElementById('yesBtn');
+yesBtn.addEventListener('mouseover', () => {
+    yesBtn.style.position = 'absolute';
+    yesBtn.style.top = Math.random() * (window.innerHeight - 80) + 'px';
+    yesBtn.style.left = Math.random() * (window.innerWidth - 150) + 'px';
+});
+
+// MAGIC ENDING ✨
+yesBtn.addEventListener('click', () => {
+    bgMusic.volume = 0.7;
+    document.body.innerHTML = '';
+
+    const finalScreen = document.createElement('div');
+    finalScreen.style.cssText = `
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        animation: fadeIn 2s ease;
+        overflow: hidden;
+    `;
+
+    finalScreen.innerHTML = `
+        <h1 style="font-size:42px;color:#ff4d6d;">She said YES 💖</h1>
+        <p style="font-size:22px;color:white;text-align:center;max-width:700px;">
+            Some moments don’t need promises,<br>
+            they just need honesty.<br><br>
+            This moment means everything ✨<br>
+            And I’ll cherish it… always ❤️
+        </p>
+    `;
+
+    document.body.appendChild(finalScreen);
+
+    // Heart explosion
+    for (let i = 0; i < 80; i++) {
+        const heart = document.createElement('div');
+        heart.innerHTML = '❤️';
+        heart.style.cssText = `
+            position: absolute;
+            font-size: ${Math.random() * 25 + 15}px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            animation: explode ${Math.random() * 2 + 2}s ease-out forwards;
+        `;
+        heart.style.setProperty('--x', `${Math.random() * 600 - 300}px`);
+        heart.style.setProperty('--y', `${Math.random() * 600 - 300}px`);
+        finalScreen.appendChild(heart);
+    }
+});
+</script>
+
+</body>
+</html>
